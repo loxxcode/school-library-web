@@ -72,7 +72,7 @@ export default function BooksPage() {
           <p className="text-muted-foreground">Add, edit, and manage library books.</p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" onClick={() => window.location.href = "/borrow"}>
+          <Button variant="outline" onClick={() => navigate("/borrow")}>
             <ArrowLeftRight className="mr-2 h-4 w-4" /> Borrow Book
           </Button>
           <Button onClick={openAdd}><Plus className="mr-2 h-4 w-4" /> Add Book</Button>
