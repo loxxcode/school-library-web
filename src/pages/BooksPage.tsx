@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, ArrowLeftRight } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { DataTable } from "@/components/shared/DataTable";
@@ -21,6 +22,7 @@ export default function BooksPage() {
   const [editingBook, setEditingBook] = useState<Book | null>(null);
   const [form, setForm] = useState<Record<string, string>>({});
   const { toast } = useToast();
+  const navigate = useNavigate();
 
   const openAdd = () => { setEditingBook(null); setForm({}); setModalOpen(true); };
   const openEdit = (book: Book) => {
@@ -69,7 +71,12 @@ export default function BooksPage() {
           <h1 className="text-2xl font-bold">Manage Books</h1>
           <p className="text-muted-foreground">Add, edit, and manage library books.</p>
         </div>
-        <Button onClick={openAdd}><Plus className="mr-2 h-4 w-4" /> Add Book</Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={() => navigate("/borrow")}>
+            <ArrowLeftRight className="mr-2 h-4 w-4" /> Borrow Book
+          </Button>
+          <Button onClick={openAdd}><Plus className="mr-2 h-4 w-4" /> Add Book</Button>
+        </div>
       </div>
 
       <Card>

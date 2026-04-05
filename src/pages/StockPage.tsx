@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { DataTable } from "@/components/shared/DataTable";
 import { FormModal, FormField } from "@/components/shared/FormModal";
 import { mockStockItems, StockItem } from "@/data/mockData";
@@ -21,6 +22,7 @@ export default function StockPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<StockItem | null>(null);
   const [form, setForm] = useState<Record<string, string>>({});
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const { toast } = useToast();
 
   const openAdd = () => { setEditing(null); setForm({}); setModalOpen(true); };
@@ -52,10 +54,55 @@ export default function StockPage() {
 
   const handleDelete = (item: StockItem) => {
     setItems(prev => prev.filter(i => i.id !== item.id));
+    setSelectedIds(prev => { const next = new Set(prev); next.delete(item.id); return next; });
     toast({ title: "Item deleted", variant: "destructive" });
   };
 
+  const toggleSelect = (id: string) => {
+    setSelectedIds(prev => {
+      const next = new Set(prev);
+      next.has(id) ? next.delete(id) : next.add(id);
+      return next;
+    });
+  };
+
+  const toggleSelectAll = () => {
+    if (selectedIds.size === items.length) {
+      setSelectedIds(new Set());
+    } else {
+      setSelectedIds(new Set(items.map(i => i.id)));
+    }
+  };
+
+  const handleExport = () => {
+    const toExport = items.filter(i => selectedIds.has(i.id));
+    if (toExport.length === 0) {
+      toast({ title: "No items selected", description: "Please select items to export.", variant: "destructive" });
+      return;
+    }
+    const headers = ["Name", "Category", "Quantity", "Min Quantity", "Supplier", "Last Restocked"];
+    const rows = toExport.map(i => [i.name, i.category, i.quantity, i.minQuantity, i.supplier, i.lastRestocked]);
+    const csv = [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "stock-export.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+    toast({ title: `Exported ${toExport.length} item(s)` });
+  };
+
   const columns = [
+    {
+      key: "_select", label: "",
+      render: (r: StockItem) => (
+        <Checkbox
+          checked={selectedIds.has(r.id)}
+          onCheckedChange={() => toggleSelect(r.id)}
+        />
+      ),
+    },
     { key: "name", label: "Item" },
     { key: "category", label: "Category" },
     {
@@ -78,8 +125,25 @@ export default function StockPage() {
           <h1 className="text-2xl font-bold">Manage Stock</h1>
           <p className="text-muted-foreground">Add, edit, and manage stock items.</p>
         </div>
-        <Button onClick={openAdd}><Plus className="mr-2 h-4 w-4" /> Add Item</Button>
+        <div className="flex items-center gap-2">
+          <Button variant="outline" onClick={handleExport} disabled={selectedIds.size === 0}>
+            <Download className="mr-2 h-4 w-4" /> Export ({selectedIds.size})
+          </Button>
+          <Button onClick={openAdd}><Plus className="mr-2 h-4 w-4" /> Add Item</Button>
+        </div>
       </div>
+
+      {items.length > 0 && (
+        <div className="flex items-center gap-2">
+          <Checkbox
+            checked={selectedIds.size === items.length && items.length > 0}
+            onCheckedChange={toggleSelectAll}
+          />
+          <span className="text-sm text-muted-foreground">
+            {selectedIds.size === 0 ? "Select all" : `${selectedIds.size} selected`}
+          </span>
+        </div>
+      )}
 
       <Card>
         <CardContent className="pt-6">
