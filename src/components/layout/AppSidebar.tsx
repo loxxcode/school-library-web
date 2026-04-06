@@ -1,6 +1,6 @@
 import {
-  BookOpen, Package, LayoutDashboard, Users, FileText, BookCopy,
-  ArrowLeftRight, AlertTriangle, BarChart3, Settings, GraduationCap,
+  BookOpen, Package, LayoutDashboard, Users, FileText,
+  ArrowLeftRight, AlertTriangle, GraduationCap, Building2, RotateCcw,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
@@ -20,8 +20,11 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard, roles: ["admin", "library_manager", "stock_manager"] },
-  { title: "Manage Books", url: "/books", icon: BookOpen, roles: ["admin", "library_manager"] },
-  { title: "Borrow / Return", url: "/borrow", icon: ArrowLeftRight, roles: ["admin", "library_manager"] },
+  { title: "School Info", url: "/school-info", icon: Building2, roles: ["admin"] },
+  { title: "Books", url: "/books", icon: BookOpen, roles: ["admin", "library_manager"] },
+  { title: "Students", url: "/students", icon: Users, roles: ["admin", "library_manager"] },
+  { title: "Borrow", url: "/borrow", icon: ArrowLeftRight, roles: ["admin", "library_manager"] },
+  { title: "Return", url: "/return", icon: RotateCcw, roles: ["admin", "library_manager"] },
   { title: "Manage Stock", url: "/stock", icon: Package, roles: ["admin", "stock_manager"] },
   { title: "Low Stock Alerts", url: "/alerts", icon: AlertTriangle, roles: ["admin", "stock_manager"] },
   { title: "Reports", url: "/reports", icon: FileText, roles: ["admin"] },

@@ -1,5 +1,33 @@
 // Mock data for the school library and stock management system
 
+export interface Department {
+  id: string;
+  name: string;
+  shortName: string;
+  description: string;
+  levels: Level[];
+}
+
+export interface Level {
+  id: string;
+  name: string;
+  classes: SchoolClass[];
+}
+
+export interface SchoolClass {
+  id: string;
+  name: string;
+}
+
+export interface Student {
+  id: string;
+  name: string;
+  studentId: string;
+  departmentId: string;
+  levelId: string;
+  classId: string;
+}
+
 export interface Book {
   id: string;
   title: string;
@@ -15,6 +43,7 @@ export interface BorrowRecord {
   bookId: string;
   bookTitle: string;
   borrower: string;
+  studentId: string;
   borrowDate: string;
   returnDate: string | null;
   status: "borrowed" | "returned" | "overdue";
@@ -39,6 +68,32 @@ export interface Activity {
   date: string;
 }
 
+export const mockDepartments: Department[] = [
+  {
+    id: "1", name: "Mathematics Chemistry Biology", shortName: "MCB",
+    description: "Mathematics Chemistry Biology",
+    levels: [
+      { id: "l1", name: "Senior 1", classes: [{ id: "c1", name: "CLASS A" }, { id: "c2", name: "CLASS B" }] },
+      { id: "l2", name: "Senior 2", classes: [{ id: "c3", name: "CLASS A" }, { id: "c4", name: "CLASS B" }] },
+    ],
+  },
+  {
+    id: "2", name: "Primary", shortName: "PR",
+    description: "Primary",
+    levels: [
+      { id: "l3", name: "Primary 1", classes: [{ id: "c5", name: "CLASS A" }] },
+      { id: "l4", name: "Primary 2", classes: [{ id: "c6", name: "CLASS A" }, { id: "c7", name: "CLASS B" }] },
+    ],
+  },
+];
+
+export const mockStudents: Student[] = [
+  { id: "1", name: "Gvc", studentId: "Fs233sd", departmentId: "1", levelId: "l1", classId: "c1" },
+  { id: "2", name: "John Doe", studentId: "JD001", departmentId: "1", levelId: "l1", classId: "c2" },
+  { id: "3", name: "Jane Smith", studentId: "JS002", departmentId: "2", levelId: "l3", classId: "c5" },
+  { id: "4", name: "Alex Brown", studentId: "AB003", departmentId: "1", levelId: "l2", classId: "c3" },
+];
+
 export const mockBooks: Book[] = [
   { id: "1", title: "Introduction to Algorithms", author: "Thomas Cormen", category: "Computer Science", quantity: 10, available: 7, isbn: "978-0262033848" },
   { id: "2", title: "To Kill a Mockingbird", author: "Harper Lee", category: "Fiction", quantity: 15, available: 12, isbn: "978-0061120084" },
@@ -46,16 +101,12 @@ export const mockBooks: Book[] = [
   { id: "4", title: "Calculus Early Transcendentals", author: "James Stewart", category: "Mathematics", quantity: 12, available: 9, isbn: "978-1285741550" },
   { id: "5", title: "Chemistry: The Central Science", author: "Theodore Brown", category: "Chemistry", quantity: 6, available: 2, isbn: "978-0134414232" },
   { id: "6", title: "World History", author: "William Duiker", category: "History", quantity: 10, available: 8, isbn: "978-1305091207" },
-  { id: "7", title: "Principles of Economics", author: "N. Gregory Mankiw", category: "Economics", quantity: 7, available: 5, isbn: "978-1305585126" },
-  { id: "8", title: "Biology", author: "Neil Campbell", category: "Biology", quantity: 9, available: 6, isbn: "978-0134093413" },
 ];
 
 export const mockBorrowRecords: BorrowRecord[] = [
-  { id: "1", bookId: "1", bookTitle: "Introduction to Algorithms", borrower: "John Smith", borrowDate: "2024-01-10", returnDate: null, status: "borrowed" },
-  { id: "2", bookId: "2", bookTitle: "To Kill a Mockingbird", borrower: "Emily Davis", borrowDate: "2024-01-08", returnDate: "2024-01-20", status: "returned" },
-  { id: "3", bookId: "3", bookTitle: "Physics for Scientists", borrower: "Alex Wilson", borrowDate: "2023-12-15", returnDate: null, status: "overdue" },
-  { id: "4", bookId: "5", bookTitle: "Chemistry: The Central Science", borrower: "Maria Garcia", borrowDate: "2024-01-12", returnDate: null, status: "borrowed" },
-  { id: "5", bookId: "4", bookTitle: "Calculus Early Transcendentals", borrower: "David Lee", borrowDate: "2024-01-05", returnDate: "2024-01-15", status: "returned" },
+  { id: "1", bookId: "1", bookTitle: "Introduction to Algorithms", borrower: "John Smith", studentId: "JD001", borrowDate: "2024-01-10", returnDate: null, status: "borrowed" },
+  { id: "2", bookId: "2", bookTitle: "To Kill a Mockingbird", borrower: "Emily Davis", studentId: "JS002", borrowDate: "2024-01-08", returnDate: "2024-01-20", status: "returned" },
+  { id: "3", bookId: "3", bookTitle: "Physics for Scientists", borrower: "Alex Wilson", studentId: "AB003", borrowDate: "2023-12-15", returnDate: null, status: "overdue" },
 ];
 
 export const mockStockItems: StockItem[] = [
@@ -65,8 +116,6 @@ export const mockStockItems: StockItem[] = [
   { id: "4", name: "Printer Ink Cartridge", category: "Electronics", quantity: 5, minQuantity: 10, supplier: "Tech Store", lastRestocked: "2024-01-08" },
   { id: "5", name: "Notebooks (100 pages)", category: "Stationery", quantity: 200, minQuantity: 100, supplier: "Office Pro", lastRestocked: "2024-01-12" },
   { id: "6", name: "Chalk Boxes", category: "Stationery", quantity: 12, minQuantity: 20, supplier: "School Supplies Inc", lastRestocked: "2023-12-28" },
-  { id: "7", name: "Microscopes", category: "Lab Equipment", quantity: 4, minQuantity: 5, supplier: "Science Supply Co", lastRestocked: "2023-11-15" },
-  { id: "8", name: "Projector Bulbs", category: "Electronics", quantity: 3, minQuantity: 5, supplier: "Tech Store", lastRestocked: "2024-01-02" },
 ];
 
 export const mockActivities: Activity[] = [
@@ -78,7 +127,6 @@ export const mockActivities: Activity[] = [
   { id: "6", type: "stock", action: "Item Added", item: "USB Cables", user: "Mike Chen", date: "2024-01-10" },
 ];
 
-// Chart data
 export const bookUsageData = [
   { month: "Sep", borrowed: 45, returned: 38 },
   { month: "Oct", borrowed: 52, returned: 48 },
