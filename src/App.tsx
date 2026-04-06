@@ -8,8 +8,11 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { DashboardLayout } from "@/components/layout/DashboardLayout";
 import LoginPage from "@/pages/LoginPage";
 import DashboardPage from "@/pages/DashboardPage";
+import SchoolInfoPage from "@/pages/SchoolInfoPage";
 import BooksPage from "@/pages/BooksPage";
+import StudentsPage from "@/pages/StudentsPage";
 import BorrowPage from "@/pages/BorrowPage";
+import ReturnPage from "@/pages/ReturnPage";
 import StockPage from "@/pages/StockPage";
 import AlertsPage from "@/pages/AlertsPage";
 import ReportsPage from "@/pages/ReportsPage";
@@ -41,8 +44,11 @@ const App = () => (
           <Routes>
             <Route path="/login" element={<AuthRoute><LoginPage /></AuthRoute>} />
             <Route path="/dashboard" element={<ProtectedRoute><DashboardPage /></ProtectedRoute>} />
+            <Route path="/school-info" element={<ProtectedRoute allowedRoles={["admin"]}><SchoolInfoPage /></ProtectedRoute>} />
             <Route path="/books" element={<ProtectedRoute allowedRoles={["admin", "library_manager"]}><BooksPage /></ProtectedRoute>} />
+            <Route path="/students" element={<ProtectedRoute allowedRoles={["admin", "library_manager"]}><StudentsPage /></ProtectedRoute>} />
             <Route path="/borrow" element={<ProtectedRoute allowedRoles={["admin", "library_manager"]}><BorrowPage /></ProtectedRoute>} />
+            <Route path="/return" element={<ProtectedRoute allowedRoles={["admin", "library_manager"]}><ReturnPage /></ProtectedRoute>} />
             <Route path="/stock" element={<ProtectedRoute allowedRoles={["admin", "stock_manager"]}><StockPage /></ProtectedRoute>} />
             <Route path="/alerts" element={<ProtectedRoute allowedRoles={["admin", "stock_manager"]}><AlertsPage /></ProtectedRoute>} />
             <Route path="/reports" element={<ProtectedRoute allowedRoles={["admin"]}><ReportsPage /></ProtectedRoute>} />
