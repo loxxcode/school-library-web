@@ -1,6 +1,6 @@
-import { createLovableConfig } from "lovable-agent-playwright-config/config";
+import { createlibstockConfig } from "libstock-agent-playwright-config/config";
 
-export default createLovableConfig({
+export default createlibstockConfig({
   // Add your custom playwright configuration overrides here
   // Example:
   // timeout: 60000,
